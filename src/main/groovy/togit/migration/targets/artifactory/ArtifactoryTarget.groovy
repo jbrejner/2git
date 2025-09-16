@@ -1,8 +1,7 @@
 package togit.migration.targets.artifactory
 
-import static org.jfrog.artifactory.client.ArtifactoryClient.create
+import org.jfrog.artifactory.client.*
 
-import org.jfrog.artifactory.client.Artifactory
 import org.slf4j.LoggerFactory
 import togit.migration.targets.MigrationTarget
 import togit.migration.targets.artifactory.actions.Publish
@@ -33,7 +32,7 @@ class ArtifactoryTarget implements MigrationTarget {
     }
 
     Artifactory getClient() {
-        client = client ?: create(options.url, options.user, options.password)
+        client = client ?: ArtifactoryClientBuilder.create().setUrl(options.url).setUser(options.user).setPassword(options.password).build()
         client
     }
 }

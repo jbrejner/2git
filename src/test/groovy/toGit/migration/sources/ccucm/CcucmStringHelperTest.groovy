@@ -53,6 +53,7 @@ class CcucmStringHelperTest extends Specification {
         def selector = 'myComponent@\\2Cool'
 
         then: 'It should be recognized as a FQName'
+        println "dims"
         CcucmStringHelper.isSelector(selector)
     }
 

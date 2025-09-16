@@ -1,0 +1,21 @@
+{
+    "name": "Groovy & Gradle Dev Container",
+    "image": "mcr.microsoft.com/devcontainers/java:dev-21-jdk-bookworm",
+    "features": {
+        "ghcr.io/devcontainers/features/java:1": {
+            "version": "none",
+            "installGradle": "true",
+            "installGroovy": "true",
+            "installMaven": "true"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "vscjava.vscode-gradle",
+                "groovy-language.groovy"
+            ]
+        }
+    },
+    "postCreateCommand": "gradle --version && groovy --version"
+}
